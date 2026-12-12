@@ -46,3 +46,30 @@ jobs:
       # missing, so a runner that skipped `uv sync` cannot report success.
       - name: Run full quality gate
         run: make check
+
+  # Holds changes that weaken a gate (a test removed or skipped, a suppression added, a threshold
+  # lowered) until each has a recorded, reviewed reason (code-standards ADR 0018). Scoped to the
+  # change, so accepted debt never reddens it.
+  gate-integrity:
+    name: Gate integrity
+    # A new or force-pushed `preview` has no earlier commit to compare with. Its work is scanned in
+    # the pull request that takes it to main.
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The scan compares against the base commit, which a shallow clone doesn't have.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan for weakened gates
+        env:
+          # A pull request is checked out merged into its base, so HEAD^1 is that base exactly.
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+          PYTHONPATH: .github/vendor/gate-integrity
+        run: python3 -P -m code_standards.gateintegrity.cli --base "$BASE" --head HEAD
