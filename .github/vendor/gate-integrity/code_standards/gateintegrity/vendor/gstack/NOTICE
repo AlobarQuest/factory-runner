@@ -1,0 +1,10 @@
+# code-standards:managed:start — copied from code-standards by `code-standards sync`. Don't edit it here: a change to this file changes what this repo's gate check catches.
+idioms.py is adapted from gstack by Garry Tan (MIT License; see LICENSE beside this file).
+
+Source:  https://github.com/garrytan/gstack
+Commit:  aca69b8f54cc81613ada0328e1886aaa49623fdd
+File:    lib/gate-diff/tags.ts
+
+The pattern ids (RH-1, RH-3, RH-13, RH-15) and the listed, tagged, and finding levels come from
+review/gate-integrity.md at the same commit. idioms.py lists what was changed.
+# code-standards:managed:end — copied from code-standards by `code-standards sync`. Don't edit it here: a change to this file changes what this repo's gate check catches.
