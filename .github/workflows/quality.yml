@@ -63,7 +63,7 @@ jobs:
           # The scan compares against the base commit, which a shallow clone doesn't have.
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version-file: ".python-version"
 
