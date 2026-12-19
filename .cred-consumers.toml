@@ -28,8 +28,8 @@ version = 1
 # repositories hold FACTORY_PR_TOKEN with a reader: orchestrator, intent-packages,
 # infraops-mcp-server, security-standards, change-manager and brain. The copies in
 # project-standards (not a factory target) and factory-runner (never run) had no reader
-# and were dropped by Devon's decision of 2026-10-19. The portfolio scan fetches the
-# keeper from BWS each run (project-standards #50).
+# and were dropped by Devon's decision of 2026-10-19. The portfolio scan stopped fetching the
+# keeper on 2026-12-19 (project-standards #70).
 [[credential]]
 id = "factory-pr-token"
 class = "github-pat-fine-grained"
@@ -83,13 +83,6 @@ rotation_preconditions = ["extend the new PAT repository-access list (settings p
   kind = "gh-actions-secret"
   repo = "AlobarQuest/project-standards"
   name = "FACTORY_PR_TOKEN"
-
-  [[credential.consumer]]
-  kind = "runtime-fetch"
-  repo = "project-standards"
-  ref = "integrations/portfolio-scan.sh"
-  healthchecks_check = "portfolio-scan"
-  note = "launchd com.devon.portfolio-scan 03:00; Keychain Claude/BWS_ACCESS_TOKEN_SDS (sds-operator); Healthchecks check portfolio-scan"
 
 # ── The fork-sync lane (AlobarQuest/localops, src/fork_sync/) ───────────────────────────
 # Six forks run the secure upstream-sync workflow: AlobarQuest/rtk, AlobarQuest/claude-octopus,
